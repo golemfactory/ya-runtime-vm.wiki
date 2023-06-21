@@ -2,7 +2,7 @@
 
 ```
 $ gvmkit build alpine:latest
-...
+```
 
 ## running image in interactive mode
 
