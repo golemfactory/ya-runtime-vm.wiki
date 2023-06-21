@@ -10,6 +10,11 @@ $ gvmkit build alpine:latest
 $ gvmkit run -it docker-alpine-latest-5e2b554c1c.gvmi
 ```
 
+## running with 512 mb of ram
+```
+$ gvmkit run -it -m 512m docker-alpine-latest-5e2b554c1c.gvmi
+```
+
 ## Starting image with external volume
 
 ```
