@@ -6,7 +6,7 @@
    nodes: {"10.0.0.1": "0xdeadbeef"},
    progress : {updateInterval: "300ms"},
    volumes: {
-      "/": {type: overflow, size: "10g", errors: "panic" } 
+      "/": { overflow: { size: "10g", errors: "panic" } 
    }
 }
 ```
