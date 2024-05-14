@@ -34,7 +34,7 @@ for example:
     volumes: {
         "/golem/input": {}, 
         "/golem/output": {}
-        "/": { tmpfs: { size: 1g" }
+        "/": { ram: { size: 1g" }
     }
   }
 }
@@ -44,13 +44,13 @@ Definition for rootfs.
 
 ## Veraints:
 
-### tmpfs
+### ram
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 | **size** | **String** |  | [optional] [default to null] |
 
-### overflow
+### storage
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
@@ -66,7 +66,7 @@ Definition for rootfs.
 { 
   deploy: {
     volumes: {
-        "/": { overflow: { size: 1g",  errors: "panic" }
+        "/": { storage: { size: 1g",  errors: "panic" }
     }
   }
 }
