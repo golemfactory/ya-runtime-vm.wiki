@@ -6,7 +6,7 @@
    nodes: {"10.0.0.1": "0xdeadbeef"},
    progress : {updateInterval: "300ms"},
    volumes: {
-      "/": { overflow: { size: "10g", errors: "panic" } 
+      "/": { storage: { size: "10g", errors: "panic" } 
    }
 }
 ```
@@ -78,7 +78,7 @@ Definition for rootfs.
 { 
   deploy: {
     volumes: {
-        "/": { overflow: { size: 10g",  preallocate: "10g" }
+        "/": { storage: { size: 10g",  preallocate: "10g" }
     }
   }
 }
