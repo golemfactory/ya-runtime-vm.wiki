@@ -1,12 +1,12 @@
 
 ```js
 { deploy: {
-   net: [{ id: "id", ip: "10.0.0.2", mask" "255.255.0.0" }],
-   hosts: {"master": "10.0.0.1"},
-   nodes: {"10.0.0.1": "0xdeadbeef"},
-   progress : {updateInterval: "300ms"},
+   net: [{ id: "id", ip: "10.0.0.2", mask: "255.255.0.0" }],
+   hosts: { master: "10.0.0.1" },
+   nodes: { "10.0.0.1": "0xdeadbeef" },
+   progress : { updateInterval: "300ms" },
    volumes: {
-      "/": { storage: { size: "10g", errors: "panic" } 
+      "/": { storage: { size: "10g", errors: "panic" } } 
    }
 }
 ```
@@ -16,6 +16,24 @@
 can be in 2 forms. array of string is list that overides image defined volumes.
 eg.
 
+It is mapping keys are mount points and values are volume definitions.
+
+for example:
+
+```js
+{ 
+  deploy: {
+    volumes: {
+        "/golem/input": { host: {} }, 
+        "/golem/output": { host: {} }
+        "/": { ram: { size: "1g" }
+    }
+  }
+}
+```
+
+Alternatively, a simplified form can be supplied:
+
 ```js
 { 
   deploy: {
@@ -24,39 +42,29 @@ eg.
 }
 ```
 
-if it is mapping keys are mount points and values are volume definitions.
-
-for example:
-
-```js
-{ 
-  deploy: {
-    volumes: {
-        "/golem/input": {}, 
-        "/golem/output": {}
-        "/": { ram: { size: 1g" }
-    }
-  }
-}
-```
+Whereas `volumes: ["/foo", "/bar"]` desugars into `volumes: { "/foo": { host: {} }, "/bar": { host: {} } }`
 
 Definition for rootfs.
 
-## Veraints:
+## Variants:
 
 ### ram
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **size** | **String** |  | [optional] [default to null] |
+| **size** | **String** |  | [required] |
 
 ### storage
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **size** | **String** | format for storage 100m, 10g, etc. | [optional] [default to null] |
-| **preallocate** | **String** | same as `size` | [optional] [default to null] |
-| **errors** | **String** | possible values `continue`, `remount-ro`, `panic` | [optional] [default to null] |
+| **size** | **String** | format for storage 100m, 10g, etc. | [required] |
+| **preallocate** | **String** | same as `size` | [optional] [default to 0] |
+| **errors** | **String** | possible values `continue`, `remount-ro`, `panic` | [optional] [default to `continue`] |
+
+### host
+
+This is used for creating a mount point for transfering files between requestor and provider. This variant is not permitted for the root directory.
 
 ## Examples
 
@@ -66,7 +74,7 @@ Definition for rootfs.
 { 
   deploy: {
     volumes: {
-        "/": { storage: { size: 1g",  errors: "panic" }
+        "/": { storage: { size: "1g",  errors: "panic" }
     }
   }
 }
@@ -78,7 +86,7 @@ Definition for rootfs.
 { 
   deploy: {
     volumes: {
-        "/": { storage: { size: 10g",  preallocate: "10g" }
+        "/": { storage: { size: "10g",  preallocate: "10g" }
     }
   }
 }
@@ -90,7 +98,7 @@ Definition for rootfs.
 { 
   deploy: {
     volumes: {
-        "/": { tmpfs: { size: 1g" }
+        "/": { tmpfs: { size: "1g" }
     }
   }
 }
