@@ -62,7 +62,7 @@ This is used for creating a mount point for transfering files between requestor 
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **size** | **String** |  | [required] |
+| **size** | **String** | size formatting below | [required] |
 
 ### storage
 
