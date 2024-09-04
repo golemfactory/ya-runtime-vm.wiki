@@ -1,15 +1,17 @@
+# Introduction
 
-```js
-{ deploy: {
-   net: [{ id: "id", ip: "10.0.0.2", mask: "255.255.0.0" }],
-   hosts: { master: "10.0.0.1" },
-   nodes: { "10.0.0.1": "0xdeadbeef" },
-   progress : { updateInterval: "300ms" },
-   volumes: {
-      "/": { storage: { size: "10g", errors: "panic" } } 
-   }
-}
-```
+This document describes the definition of volumes within the `Deploy` exe-script command.
+
+## Motivating example
+
+Up until now, the root file system was built using overlay-fs with the `lowerdir` being the `.gvmi` image (or rather the squashfs image contained within) and the `upperdir` and `workdir` set to a 128MiB tmpfs.
+
+## Scope
+
+By passing a `volumes` field within the deployment command, the following can be achieved:
+* Adding new volumes for transferring files between requestor and the VM (equivalent of `VOLUME` in Dockerfile).
+* Having `upperdir` and `workdir` of `/` in either a larger tmpfs or on disk-backed storage.
+* Mounting tmpfs or disk-backed storage at arbitrary paths.
 
 # Volumes
 
