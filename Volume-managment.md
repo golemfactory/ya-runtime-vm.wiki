@@ -15,7 +15,7 @@ By passing a `volumes` field within the deployment command, the following can be
 
 # Volumes
 
-Two schemas are permitted. First, an explicit form mapping mount points to volume definitions (see below):
+Two schemas are permitted. First, an explicit form mapping mount points (relative to root) to volume definitions (see below):
 
 ```js
 { 
