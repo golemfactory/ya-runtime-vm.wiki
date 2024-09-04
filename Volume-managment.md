@@ -58,9 +58,33 @@ Definition for rootfs.
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **size** | **String** | format for storage 100m, 10g, etc. | [required] |
-| **preallocate** | **String** | same as `size` | [optional] [default to 0] |
+| **size** | **String** | size formatting below | [required] |
+| **preallocate** | **String** | size formatting below | [optional] [default to 0] |
 | **errors** | **String** | possible values `continue`, `remount-ro`, `panic` | [optional] [default to `continue`] |
+
+#### Size formatting
+
+Size is formatted as a floating-point number suffixed by the unit, supporting both SI units (powers of 10) and binary units (powers of 2). The units are not case-sensitive and whitespace is permitted between the number and the unit.
+
+Powers of 10
+| Long | Short | Value |
+| ---- | ----- | ----- |
+| b | [n/a] | 10^0 |
+| kb | k | 10^3 |
+| mb | m | 10^6 |
+| gb | g | 10^9 |
+| tb | t | 10^12 |
+| pb | p | 10^15 |
+
+Powers of 2
+| Long | Short | Value |
+| ---- | ----- | ----- |
+| b | [n/a] | 2^0 |
+| kib | ki | 2^10 |
+| mib | mi | 2^20 |
+| gib | gi | 2^30 |
+| tib | ti | 2^40 |
+| pib | pi | 2^50 |
 
 ### host
 
