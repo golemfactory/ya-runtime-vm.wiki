@@ -13,12 +13,7 @@
 
 # Volumes
 
-can be in 2 forms. array of string is list that overides image defined volumes.
-eg.
-
-It is mapping keys are mount points and values are volume definitions.
-
-for example:
+Two schemas are permitted. First, an explicit form mapping mount points to volume definitions (see below):
 
 ```js
 { 
@@ -32,7 +27,7 @@ for example:
 }
 ```
 
-Alternatively, a simplified form can be supplied:
+As well as a simplified form if only `{ host: {} }` volumes (equivalent to `VOLUME` in `Dockerfile`) are desired.
 
 ```js
 { 
@@ -42,11 +37,24 @@ Alternatively, a simplified form can be supplied:
 }
 ```
 
-Whereas `volumes: ["/foo", "/bar"]` desugars into `volumes: { "/foo": { host: {} }, "/bar": { host: {} } }`
+In this case, the equivalent long-form would be:
 
-Definition for rootfs.
+```js
+{ 
+  deploy: {
+    volumes: {
+        "/golem/input": { host: {} }, 
+        "/golem/output": { host: {} }
+    }
+  }
+}
+```
 
 ## Variants:
+
+### host
+
+This is used for creating a mount point for transfering files between requestor and provider. This variant is not permitted for the root directory.
 
 ### ram
 
@@ -69,26 +77,22 @@ Size is formatted as a floating-point number suffixed by the unit, supporting bo
 Powers of 10
 | Long | Short | Value |
 | ---- | ----- | ----- |
-| b | [n/a] | 10^0 |
-| kb | k | 10^3 |
-| mb | m | 10^6 |
-| gb | g | 10^9 |
-| tb | t | 10^12 |
-| pb | p | 10^15 |
+| b | [n/a] | 10^0 = 1 |
+| kb | k | 10^3 = 1000 |
+| mb | m | 10^6 = 1000^2 |
+| gb | g | 10^9 = 1000^3 |
+| tb | t | 10^12 = 1000^4 |
+| pb | p | 10^15 = 1000^5 |
 
 Powers of 2
 | Long | Short | Value |
 | ---- | ----- | ----- |
-| b | [n/a] | 2^0 |
-| kib | ki | 2^10 |
-| mib | mi | 2^20 |
-| gib | gi | 2^30 |
-| tib | ti | 2^40 |
-| pib | pi | 2^50 |
-
-### host
-
-This is used for creating a mount point for transfering files between requestor and provider. This variant is not permitted for the root directory.
+| b | [n/a] | 2^0 = 1 |
+| kib | ki | 2^10 = 1024 |
+| mib | mi | 2^20 = 1024^2 |
+| gib | gi | 2^30 = 1024^3 |
+| tib | ti | 2^40 = 1024^4 |
+| pib | pi | 2^50 = 1024^5 |
 
 ## Examples
 
