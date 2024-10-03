@@ -37,7 +37,7 @@ Again, conducting an effective audit is not possible here.
 
 The situation here is, however, in some respects better than in the case of passthrough: this use case is fully supported by the manufacturer, and any security holes will almost certainly be fixable through driver updates.
 
-The isolation provided by Docker itself, however, is much weaker than in the case of a virtual machine - bugs allowing escape from Docker occur regularly.
+The isolation provided by Docker itself, however, is much weaker than in the case of a virtual machine - bugs allowing escape from Docker occur regularly. A recent example affecting Nvidia Container Toolkit specifically: https://www.wiz.io/blog/wiz-research-critical-nvidia-ai-vulnerability
 
 ## Recommendations
 
